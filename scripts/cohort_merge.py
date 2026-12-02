@@ -185,9 +185,6 @@ def main():
         - mergeVariantsTransform:
             onlyMergeMatchingRefAlts: true
             mergeDifferentRecordTypes: false
-            inputBufferSize: 100
-            readerWorkerThreads: 1 
-            readersPerFlattener: 1 
 
         - additiveCountAlleles:
             existingCountsSource: "{existing_counts}"

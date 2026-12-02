@@ -11,7 +11,7 @@ from datetime import datetime
 from pathlib import Path
 import json
 
-from cohort_utils import calculate_thread_counts, get_env_or_error, quote_if_needed, run_process_with_filtered_output, load_config_file
+from cohort_utils import get_env_or_error, quote_if_needed, run_process_with_filtered_output, load_config_file
 
 
 def check_tbi_files(manifest_file):
@@ -144,11 +144,6 @@ def main():
       print(f"No VCF files found in manifest file: {manifest_file}")
       sys.exit(1)
 
-    reader_threads, readers_per_flattener = calculate_thread_counts(agent_cpu_cores, file_count)
-
-    print(f"Reader threads: {reader_threads}")
-    print(f"Readers per flattener: {readers_per_flattener}")
-
     # Create gautil batch file
     gautil_batch_content = f"""- forEach:
     inputCount: 1
@@ -178,11 +173,8 @@ def main():
       - variantCollapsing
 
 - mergeVariantsTransform:
-    inputBufferSize: 4000
     onlyMergeMatchingRefAlts: true
     mergeDifferentRecordTypes: false
-    readerWorkerThreads: {reader_threads}
-    readersPerFlattener: {readers_per_flattener}
 
 - TsfWriterTask:
     filePath: "{out_file}"
